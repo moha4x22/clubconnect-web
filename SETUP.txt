@@ -1,0 +1,14 @@
+ClubConnect Part IV - how to put the website on InfinityFree
+=============================================================
+1. In the InfinityFree control panel open "MySQL Databases" and create a database
+   (for example "clubconnect"). Write down the 4 values: host name, user name,
+   password and the full database name (it starts with if0_).
+2. Open phpMyAdmin for that database, click the "Import" tab, choose the file
+   clubconnect.sql and click "Go". You should see 6 tables.
+3. Open config.php in a text editor and replace the 4 values at the top
+   (host, user, password, database name). Save it.
+4. In File Manager open the "htdocs" folder and delete the old files.
+5. Upload ALL files and folders of this project directly into htdocs
+   (index.html, the .php files, clubconnect.sql, and the js and images folders).
+   index.html must be directly inside htdocs, not inside another folder.
+6. Open your website and test: Clubs, Events, Join a Club, Calculator.

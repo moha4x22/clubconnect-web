@@ -23,11 +23,11 @@
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="clubs.html">Clubs</a></li>
-        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
-        <li class="nav-item"><a class="nav-link" href="join.html">Join a Club</a></li>
+        <li class="nav-item"><a class="nav-link" href="clubs.php">Clubs</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.php">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="join.php">Join a Club</a></li>
         <li class="nav-item"><a class="nav-link active" aria-current="page" href="questionnaire.html">Questionnaire</a></li>
-        <li class="nav-item"><a class="nav-link" href="calculator.html">Calculator</a></li>
+        <li class="nav-item"><a class="nav-link" href="calculator.php">Calculator</a></li>
         <li class="nav-item"><a class="nav-link" href="funpage.html">Fun Page</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
@@ -42,18 +42,18 @@
 
 <div class="row justify-content-center">
 <div class="col-12 col-lg-9">
-<form id="questionnaireForm" class="card card-body shadow-sm" novalidate onsubmit="return submitQuestionnaire(event)">
+<form id="questionnaireForm" action="process_questionnaire.php" method="post" class="card card-body shadow-sm" novalidate onsubmit="return validateQuestionnaireForm(event)">
   <h2 class="h5 text-primary">About you</h2>
   <div class="row">
     <div class="col-12 col-md-6 mb-3">
       <label for="qName" class="form-label">Full name</label>
-      <input type="text" class="form-control" id="qName" placeholder="e.g. Mohammed Alazri" oninput="validateName()">
+      <input type="text" class="form-control" id="qName" name="full_name" placeholder="e.g. Mohammed Alazri" oninput="validateName()">
       <div class="valid-feedback">Looks good!</div>
       <div class="invalid-feedback">Enter your full name.</div>
     </div>
     <div class="col-12 col-md-6 mb-3">
       <label for="qEmail" class="form-label">SQU e-mail</label>
-      <input type="text" class="form-control" id="qEmail" placeholder="s123456@student.squ.edu.om" oninput="validateEmail()">
+      <input type="text" class="form-control" id="qEmail" name="email" placeholder="s123456@student.squ.edu.om" oninput="validateEmail()">
       <div class="valid-feedback">Looks good!</div>
       <div class="invalid-feedback">Use your SQU e-mail.</div>
     </div>
@@ -61,13 +61,13 @@
   <div class="row">
     <div class="col-12 col-md-6 mb-3">
       <label for="qPhone" class="form-label">Mobile number</label>
-      <input type="text" class="form-control" id="qPhone" placeholder="e.g. 9123 4567" oninput="validatePhone()">
+      <input type="text" class="form-control" id="qPhone" name="phone" placeholder="e.g. 9123 4567" oninput="validatePhone()">
       <div class="valid-feedback">Looks good!</div>
       <div class="invalid-feedback">Enter an Omani mobile number.</div>
     </div>
     <div class="col-12 col-md-6 mb-3">
       <label for="qClub" class="form-label">Your favourite club</label>
-      <select class="form-select" id="qClub">
+      <select class="form-select" id="qClub" name="favourite_club">
         <option>Coding Club</option><option>Debate Club</option><option>Photography Club</option>
         <option>Art Club</option><option>Football Club</option><option>Volunteer Group</option>
       </select>
@@ -86,15 +86,15 @@
   </div>
   <div class="mb-3">
     <div class="form-label">What are you interested in?</div>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest" id="i1" value="Workshops" onchange="validateInterests()"><label class="form-check-label" for="i1">Workshops</label></div>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest" id="i2" value="Competitions" onchange="validateInterests()"><label class="form-check-label" for="i2">Competitions</label></div>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest" id="i3" value="Trips" onchange="validateInterests()"><label class="form-check-label" for="i3">Trips</label></div>
-    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest" id="i4" value="Community service" onchange="validateInterests()"><label class="form-check-label" for="i4">Community service</label></div>
+    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest[]" id="i1" value="Workshops" onchange="validateInterests()"><label class="form-check-label" for="i1">Workshops</label></div>
+    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest[]" id="i2" value="Competitions" onchange="validateInterests()"><label class="form-check-label" for="i2">Competitions</label></div>
+    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest[]" id="i3" value="Trips" onchange="validateInterests()"><label class="form-check-label" for="i3">Trips</label></div>
+    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="interest[]" id="i4" value="Community service" onchange="validateInterests()"><label class="form-check-label" for="i4">Community service</label></div>
     <div id="interestMsg" class="text-danger small d-none">Please tick at least one interest.</div>
   </div>
   <div class="mb-3">
     <label for="qComment" class="form-label">Your comments</label>
-    <textarea class="form-control" id="qComment" rows="4" placeholder="What do you like? What should we improve?" oninput="validateComment()"></textarea>
+    <textarea class="form-control" id="qComment" name="comment" rows="4" placeholder="What do you like? What should we improve?" oninput="validateComment()"></textarea>
     <div class="valid-feedback">Looks good!</div>
     <div class="invalid-feedback">Write a comment.</div>
     <div id="commentCount" class="form-text text-end">0 / 300</div>
@@ -111,27 +111,13 @@
 </div>
 </div>
 
-<!-- Hidden button that opens the Thank-you window (clicked by questionnaire.js) -->
-<button type="button" id="openThanks" class="d-none" data-bs-toggle="modal" data-bs-target="#thanksModal">Open</button>
-<div class="modal fade" id="thanksModal" role="dialog" tabindex="-1" aria-labelledby="thanksTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header bg-success text-white">
-        <h2 class="modal-title h5" id="thanksTitle">Thank you for your feedback!</h2>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body" id="thanksBody"></div>
-      <div class="modal-footer"><button type="button" class="btn btn-success" data-bs-dismiss="modal">Close</button></div>
-    </div>
-  </div>
-</div>
 </main>
 
 <!-- Footer (same on every page) -->
 <footer class="bg-dark text-white text-center py-3 ">
   <div class="container">
-    <p class="mb-1">&copy; 2026 ClubConnect - COMP3700 Project Part III, Sultan Qaboos University</p>
-    <p class="mb-1 small text-white-50">Prepared by Mohammed Abdulrahman Alazri (ID 138949). All clubs, events and numbers are sample data.</p>
+    <p class="mb-1">&copy; 2026 ClubConnect - Sultan Qaboos University</p>
+    <p class="mb-1 small text-white-50">Prepared by Mohammed Abdulrahman Alazri (ID 138949).</p>
     <p class="mb-0 small"><a class="link-warning" href="index.html">Home</a> | <a class="link-warning" href="about.html">About Us</a> | <a class="link-warning" href="contact.html">Contact Us</a></p>
   </div>
 </footer>

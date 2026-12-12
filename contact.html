@@ -23,11 +23,11 @@
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="clubs.html">Clubs</a></li>
-        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
-        <li class="nav-item"><a class="nav-link" href="join.html">Join a Club</a></li>
+        <li class="nav-item"><a class="nav-link" href="clubs.php">Clubs</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.php">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="join.php">Join a Club</a></li>
         <li class="nav-item"><a class="nav-link" href="questionnaire.html">Questionnaire</a></li>
-        <li class="nav-item"><a class="nav-link" href="calculator.html">Calculator</a></li>
+        <li class="nav-item"><a class="nav-link" href="calculator.php">Calculator</a></li>
         <li class="nav-item"><a class="nav-link" href="funpage.html">Fun Page</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
         <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact Us</a></li>
@@ -38,10 +38,10 @@
 
 <main class="container my-4">
 <h1 class="text-primary">Contact us</h1>
-<p class="lead">Have a question or found a problem? Send us a message. When you press <em>Send an email</em>, your email program opens with the message.</p>
+<p class="lead">Have a question or found a problem? Send us a message. When you press <em>Send message</em>, it is saved in our database.</p>
 <div class="row g-4">
   <div class="col-12 col-lg-8">
-    <form method="post" action="mailto:s138949@student.squ.edu.om" novalidate onsubmit="return checkForm(event)" class="card card-body">
+    <form method="post" action="process_contact.php" novalidate onsubmit="return checkForm(event)" class="card card-body">
       <div class="mb-3">
   <label for="cName" class="form-label">Your name</label>
   <input type="text" class="form-control" id="cName" name="name"  placeholder="Your name" required>
@@ -66,7 +66,7 @@
   <div class="valid-feedback">Looks good!</div>
   <div class="invalid-feedback">Please write your message.</div>
 </div>
-      <div><button type="submit" class="btn btn-primary me-2">Send an email</button><button type="reset" class="btn btn-outline-secondary">Clear form</button></div>
+      <div><button type="submit" class="btn btn-primary me-2">Send message</button><button type="reset" class="btn btn-outline-secondary">Clear form</button></div>
     </form>
   </div>
   <div class="col-12 col-lg-4">
@@ -84,8 +84,8 @@
 <!-- Footer (same on every page) -->
 <footer class="bg-dark text-white text-center py-3 ">
   <div class="container">
-    <p class="mb-1">&copy; 2026 ClubConnect - COMP3700 Project Part III, Sultan Qaboos University</p>
-    <p class="mb-1 small text-white-50">Prepared by Mohammed Abdulrahman Alazri (ID 138949). All clubs, events and numbers are sample data.</p>
+    <p class="mb-1">&copy; 2026 ClubConnect - Sultan Qaboos University</p>
+    <p class="mb-1 small text-white-50">Prepared by Mohammed Abdulrahman Alazri (ID 138949). </p>
     <p class="mb-0 small"><a class="link-warning" href="index.html">Home</a> | <a class="link-warning" href="about.html">About Us</a> | <a class="link-warning" href="contact.html">Contact Us</a></p>
   </div>
 </footer>
